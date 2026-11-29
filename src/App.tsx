@@ -109,14 +109,15 @@ export default function App() {
             e.preventDefault();
             scrollToHome();
           }}
-          className="hidden shrink-0 whitespace-nowrap text-[12.5px] text-[#8a8a8a] no-underline hover:text-[#f2f2f2] md:inline"
+          className="shrink-0 whitespace-nowrap text-[12.5px] text-[#8a8a8a] no-underline hover:text-[#f2f2f2]"
         >
-          {PORTFOLIO_PROFILE.path}
+          <span className="md:hidden">abdullah-ox-69</span>
+          <span className="hidden md:inline">{PORTFOLIO_PROFILE.path}</span>
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto sm:justify-end"
+          className="hidden min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto sm:flex"
         >
           <a
             href="#about"
@@ -190,15 +191,15 @@ export default function App() {
           </div>
 
           {/* Window Content */}
-          <div className="flex flex-wrap items-start gap-7 p-5 sm:gap-9 sm:p-7">
-            <div className="min-w-0 flex-[1_1_44ch] space-y-4 text-[14.5px] leading-[1.7]">
+          <div className="flex flex-col items-center gap-6 p-5 sm:flex-row sm:items-start sm:gap-9 sm:p-7">
+            <div className="w-full min-w-0 flex-1 space-y-4 text-[14.5px] leading-[1.7]">
               {PORTFOLIO_PROFILE.aboutParagraphs.map((para, i) => (
                 <p key={i} className="m-0">
                   {para}
                 </p>
               ))}
 
-              <div className="flex flex-wrap items-center gap-3 pt-2 text-[12.5px]">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-[12.5px] sm:justify-start">
                 <button
                   type="button"
                   onClick={scrollToDesktop}
@@ -217,7 +218,7 @@ export default function App() {
             </div>
 
             {/* Portrait with intentional Xerox 1-bit fallback */}
-            <div className="h-[168px] w-[168px] shrink-0 border-2 border-[#f2f2f2] bg-[#0e0e0e]">
+            <div className="mx-auto h-[168px] w-[168px] shrink-0 border border-[#f2f2f2] bg-[#0e0e0e] sm:mx-0">
               {!portraitBroken ? (
                 <img
                   src={PORTFOLIO_PROFILE.portraitSrc}

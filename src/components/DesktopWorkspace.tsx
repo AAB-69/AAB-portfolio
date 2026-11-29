@@ -11,7 +11,7 @@ import {
   WINDOW_CONFIGS,
   WindowId,
 } from '../data/portfolio';
-import { DocIcon, FolderIcon, LinkDocIcon } from './XeroxIcons';
+import { DocIcon, FolderIcon, LinkDocIcon, PixelAIcon } from './XeroxIcons';
 import { TerminalEntry, TerminalPane, executeShellCommand } from './TerminalPane';
 
 interface WindowState {
@@ -26,17 +26,11 @@ interface WindowState {
   z: number;
 }
 
-interface LoginUser {
-  id: string;
-  label: string;
-  role: string;
-}
-
-const LOGIN_USERS: LoginUser[] = [
-  { id: 'guest', label: 'Guest', role: 'Open visitor session · full portfolio access' },
-  { id: 'recruiter', label: 'Recruiter', role: 'Hiring review · experience, projects & CV' },
-  { id: 'abdullah', label: 'Abdullah Bhatti', role: 'Owner · Computer Engineer' },
-];
+const ANON_USER = {
+  id: 'anon',
+  label: 'anon',
+  role: 'Portfolio session · open access',
+};
 
 interface DesktopWorkspaceProps {
   requestedWindow: { id: WindowId; seq: number } | null;
@@ -64,8 +58,8 @@ export const DesktopWorkspace: React.FC<DesktopWorkspaceProps> = ({
 
   const [isMobile, setIsMobile] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<string>('guest');
-  const [activeUser, setActiveUser] = useState<string>('guest');
+  const [selectedUser, setSelectedUser] = useState<string>('anon');
+  const [activeUser, setActiveUser] = useState<string>('anon');
   const [focusedId, setFocusedId] = useState<WindowId | null>('experience');
   const [clockText, setClockText] = useState('');
 
@@ -100,33 +94,34 @@ export const DesktopWorkspace: React.FC<DesktopWorkspaceProps> = ({
 
     if (cmd) {
       setTermEntries((prev) => [
-        ...prev.slice(-80),
+        ...prev.slice(-14),
         { id: ++logIdRef.current, kind: 'cmd', text: cmd },
       ]);
     }
 
     if (lines.length === 0) return;
 
+    const compactLines = lines.slice(0, 3);
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || lines.length === 1) {
+    if (reducedMotion || compactLines.length === 1) {
       setTermEntries((prev) => [
-        ...prev.slice(-80),
-        ...lines.map((line) => ({ id: ++logIdRef.current, kind: 'out' as const, text: line })),
+        ...prev.slice(-14),
+        ...compactLines.map((line) => ({ id: ++logIdRef.current, kind: 'out' as const, text: line })),
       ]);
       return;
     }
 
     let idx = 0;
     streamTimerRef.current = window.setInterval(() => {
-      const line = lines[idx];
+      const line = compactLines[idx];
       if (line !== undefined) {
         setTermEntries((prev) => [
-          ...prev.slice(-80),
+          ...prev.slice(-14),
           { id: ++logIdRef.current, kind: 'out', text: line },
         ]);
       }
       idx++;
-      if (idx >= lines.length && streamTimerRef.current) {
+      if (idx >= compactLines.length && streamTimerRef.current) {
         window.clearInterval(streamTimerRef.current);
         streamTimerRef.current = null;
       }
@@ -623,11 +618,11 @@ export const DesktopWorkspace: React.FC<DesktopWorkspaceProps> = ({
                 onClick={handleLogout}
                 className="cursor-pointer border border-[#666666] px-1.5 py-0 text-[10.5px] leading-[15px] text-[#d6d6d6] hover:border-[#f2f2f2] hover:bg-[#f2f2f2] hover:text-[#000000]"
               >
-                switch user
+                logout
               </button>
             </>
           ) : (
-            <span>select user &amp; login</span>
+            <span>anon login</span>
           )}
         </div>
       </div>
@@ -635,70 +630,37 @@ export const DesktopWorkspace: React.FC<DesktopWorkspaceProps> = ({
       {/* LOGIN SCREEN vs LOGGED-IN DESKTOP */}
       {!isLoggedIn ? (
         <div className="flex min-h-0 flex-1 items-center justify-center p-4 sm:p-8">
-          <div className="xerox-win active w-full max-w-[440px]">
+          <div className="xerox-win active w-full max-w-[380px]">
             {/* Thin single-row login window bar */}
             <div className="flex h-6 items-center justify-center gap-3 border-b border-[#f2f2f2] bg-[#f2f2f2] px-3 text-[12px] font-bold text-[#000000]">
-              <span className="h-[1px] flex-1 bg-[#000000]/30" />
+              <span className="h-[1px] flex-1 bg-[#000000]/25" />
               <span className="whitespace-nowrap">abdullah-ox-69 — Login</span>
-              <span className="h-[1px] flex-1 bg-[#000000]/30" />
+              <span className="h-[1px] flex-1 bg-[#000000]/25" />
             </div>
 
             <div className="space-y-4 p-5">
-              <div>
-                <p className="m-0 text-[13px] text-[#f2f2f2]">
-                  Select a user account to open the desktop workspace.
-                </p>
-                <p className="m-0 mt-0.5 text-[11.5px] text-[#8a8a8a]">
-                  No password required · open session
-                </p>
-              </div>
-
-              <div className="space-y-1.5" role="radiogroup" aria-label="Select user">
-                {LOGIN_USERS.map((u) => {
-                  const isSelected = selectedUser === u.id;
-                  return (
-                    <button
-                      key={u.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      onClick={() => setSelectedUser(u.id)}
-                      onDoubleClick={() => handleLogin(u.id)}
-                      className={`flex w-full cursor-pointer items-center justify-between border px-3 py-2 text-left transition-colors ${
-                        isSelected
-                          ? 'border-[#f2f2f2] bg-[#f2f2f2] text-[#000000]'
-                          : 'border-[#4a4a4a] bg-[#080808] text-[#d6d6d6] hover:border-[#f2f2f2]'
-                      }`}
-                    >
-                      <div className="min-w-0">
-                        <div className="text-[13px] font-bold">{u.label}</div>
-                        <div
-                          className={`truncate text-[11px] ${
-                            isSelected ? 'text-[#333333]' : 'text-[#8a8a8a]'
-                          }`}
-                        >
-                          {u.role}
-                        </div>
-                      </div>
-                      <span
-                        className={`ml-3 shrink-0 border px-1.5 py-0 text-[10.5px] ${
-                          isSelected ? 'border-[#000000]' : 'border-[#4a4a4a] text-[#8a8a8a]'
-                        }`}
-                      >
-                        {isSelected ? 'selected' : 'select'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              {/* Single user card with square 'a' SVG box */}
+              <button
+                type="button"
+                onClick={() => handleLogin('anon')}
+                className="flex w-full cursor-pointer items-center gap-3.5 border border-[#f2f2f2] bg-[#080808] p-3 text-left transition-colors hover:bg-[#141414]"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#f2f2f2] bg-[#080808]">
+                  <PixelAIcon className="h-10 w-10" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[14px] font-bold text-[#ffffff]">{ANON_USER.label}</div>
+                  <div className="truncate text-[11.5px] text-[#8a8a8a]">{ANON_USER.role}</div>
+                </div>
+              </button>
 
               <div className="flex items-center justify-between border-t border-[#2a2a2a] pt-3">
                 <span className="text-[11.5px] text-[#8a8a8a]">
-                  session: {selectedUser}@abdullah-ox-69
+                  {ANON_USER.id}@abdullah-ox-69
                 </span>
                 <button
                   type="button"
-                  onClick={() => handleLogin()}
+                  onClick={() => handleLogin('anon')}
                   className="cursor-pointer border border-[#f2f2f2] bg-[#f2f2f2] px-4 py-1 text-[12.5px] font-bold text-[#000000] transition-colors hover:bg-[#080808] hover:text-[#f2f2f2]"
                 >
                   Login
@@ -924,7 +886,7 @@ export const DesktopWorkspace: React.FC<DesktopWorkspaceProps> = ({
             </div>
 
             {/* Live Terminal */}
-            <div className="flex min-h-[220px] flex-1 flex-col md:min-h-0">
+            <div className="flex h-[200px] shrink-0 flex-col md:h-auto md:min-h-0 md:flex-1">
               <TerminalPane
                 entries={termEntries}
                 activePath={activePath}
@@ -936,7 +898,7 @@ export const DesktopWorkspace: React.FC<DesktopWorkspaceProps> = ({
                 }
                 onRunCommand={(raw) => {
                   setTermEntries((prev) => [
-                    ...prev.slice(-80),
+                    ...prev.slice(-14),
                     { id: ++logIdRef.current, kind: 'cmd', text: raw },
                   ]);
                   executeShellCommand(raw, {

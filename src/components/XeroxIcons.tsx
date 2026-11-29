@@ -93,3 +93,20 @@ export const TerminalIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => 
     <rect x="8" y="9" width="4" height="1" fill="currentColor" />
   </svg>
 );
+
+export const PixelAIcon: React.FC<IconProps> = ({ className = 'w-12 h-12' }) => (
+  <svg
+    viewBox="0 0 16 16"
+    className={className}
+    style={{ shapeRendering: 'crispEdges' }}
+    aria-hidden="true"
+  >
+    <rect width="16" height="16" fill="#080808" />
+    <rect x="5" y="4" width="5" height="2" fill="#f2f2f2" />
+    <rect x="10" y="5" width="2" height="7" fill="#f2f2f2" />
+    <rect x="5" y="7" width="5" height="1" fill="#f2f2f2" />
+    <rect x="4" y="8" width="2" height="3" fill="#f2f2f2" />
+    <rect x="5" y="10" width="5" height="2" fill="#f2f2f2" />
+    <rect x="11" y="11" width="1" height="1" fill="#f2f2f2" />
+  </svg>
+);

@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #080808;
+  --panel: #0b0b0b;
+  --ink: #f2f2f2;
+  --text: #d6d6d6;
+  --dim: #8a8a8a;
+  --bar: 41px;
+  --dock: 36px;
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(#171717 1px, transparent 1px);
+  background-size: 4px 4px;
+  color: var(--text);
+  font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', Consolas, 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: #000000;
+}
+
+:focus-visible {
+  outline: 1px dashed var(--ink);
+  outline-offset: 2px;
+}
+
+/* Crisp Xerox Star 8010 window frames */
+.xerox-win {
+  background: var(--panel);
+  border: 1px solid #6b6b6b;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.xerox-win.active {
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 #000000, 5px 5px 0 var(--ink);
+}
+
+.xerox-win.maximized {
+  border-width: 0 0 1px 0;
+  box-shadow: none;
+}
+
+/* Crisp Xerox internal scrollbar */
+.xerox-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d6d6 #0b0b0b;
+}
+
+.xerox-scroll::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+.xerox-scroll::-webkit-scrollbar-track {
+  background: #080808;
+  border-left: 1px solid #444444;
+}
+
+.xerox-scroll::-webkit-scrollbar-thumb {
+  background: #d6d6d6;
+  border: 2px solid #080808;
+}
+
+.xerox-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Desktop dot/checker background */
+.xerox-desk-bg {
+  background-color: #090909;
+  background-image: conic-gradient(#141414 25%, transparent 0 50%, #141414 0 75%, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Resize grip */
+.xerox-grip {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    var(--ink) 3px 4px
+  );
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+@keyframes blink-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .terminal-cursor {
+    animation: none;
+  }
+}

@@ -185,7 +185,7 @@ export default function App() {
           <div className="flex h-6 items-center justify-center gap-3 border-b border-[#f2f2f2] bg-[#f2f2f2] px-3 text-[12px] font-bold text-[#000000]">
             <span className="h-[1px] flex-1 bg-[#000000]/25" />
             <span className="whitespace-nowrap">
-              About — {PORTFOLIO_PROFILE.name}
+              About: {PORTFOLIO_PROFILE.name}
             </span>
             <span className="h-[1px] flex-1 bg-[#000000]/25" />
           </div>

@@ -177,7 +177,7 @@ export function executeShellCommand(
   }
   if (cmd === 'whoami') {
     actions.appendOutput([
-      `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.tagline}`,
+      `${PORTFOLIO_PROFILE.name}: ${PORTFOLIO_PROFILE.tagline}`,
     ]);
     return;
   }

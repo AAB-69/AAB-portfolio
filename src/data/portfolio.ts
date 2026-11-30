@@ -70,7 +70,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     role: 'Cloud Intern',
     company: 'Nayatel',
-    locationAndDate: 'Blue Area, Islamabad · Oct – Nov 2026',
+    locationAndDate: 'Blue Area, Islamabad · Oct to Nov 2026',
     bullets: [
       'Built full-stack web applications using React and Django REST Framework with dashboards and API-integrated tables.',
       'Developed a NestJS REST API in TypeScript with database integration, input validation, and authorization-based route protection.',
@@ -80,7 +80,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     role: 'AI & Cybersecurity Intern',
     company: 'AgriStreams',
-    locationAndDate: 'Cybersecurity Zone, NSTP, NUST Islamabad · Jun – Aug 2025',
+    locationAndDate: 'Cybersecurity Zone, NSTP, NUST Islamabad · Jun to Aug 2025',
     bullets: [
       'Worked in the Cybersecurity Department on network monitoring, security analysis, and vulnerability assessment.',
       'Performed analysis related to Advanced Malware Detection (AMD) and security incident identification.',
@@ -181,7 +181,7 @@ export const SKILLS_DATA: SkillGroup[] = [
 export const EDUCATION_DATA: EducationItem[] = [
   {
     degree: 'B.Sc. Computer Engineering',
-    meta: 'Air University, Islamabad · CGPA: 3.04 · 2022 – 2026',
+    meta: 'Air University, Islamabad · CGPA: 3.04 · 2022 to 2026',
     bullets: [
       'Graduated in June 2026',
       'Focus Areas: Machine Learning, Computer Vision, and Digital Hardware Design',
@@ -247,8 +247,8 @@ export const WINDOW_CONFIGS: DesktopWindowConfig[] = [
     terminalOutput: [
       'drwxr-xr-x  2 abdullah  staff   64B  nayatel_cloud_intern/',
       'drwxr-xr-x  2 abdullah  staff   64B  agristreams_ai_cyber/',
-      '[ok] Nayatel (Oct–Nov 2026): React, DRF, NestJS, Docker, K8s, Jenkins',
-      '[ok] AgriStreams (Jun–Aug 2025): Network monitoring & malware analysis',
+      '[ok] Nayatel (Oct to Nov 2026): React, DRF, NestJS, Docker, K8s, Jenkins',
+      '[ok] AgriStreams (Jun to Aug 2025): Network monitoring & malware analysis',
     ],
   },
   {
@@ -288,7 +288,7 @@ export const WINDOW_CONFIGS: DesktopWindowConfig[] = [
     defaultHeight: 380,
     terminalCmd: 'cat ~/education/degrees.txt',
     terminalOutput: [
-      'B.Sc. Computer Engineering — Air University, Islamabad (2022–2026)',
+      'B.Sc. Computer Engineering, Air University, Islamabad (2022 to 2026)',
       'CGPA: 3.04 | Focus: ML, Computer Vision, Digital Hardware Design',
     ],
   },
@@ -300,9 +300,9 @@ export const WINDOW_CONFIGS: DesktopWindowConfig[] = [
     defaultHeight: 270,
     terminalCmd: 'cat ~/volunteer/log.txt',
     terminalOutput: [
-      '* Pehli Kiran School — teaching & student support',
-      '* Rehmani Free Dastarkhawan — meal distribution, Rawalpindi',
-      '* F-9 Park Community Cleanup — Islamabad',
+      '* Pehli Kiran School: teaching & student support',
+      '* Rehmani Free Dastarkhawan: meal distribution, Rawalpindi',
+      '* F-9 Park Community Cleanup, Islamabad',
     ],
   },
   {

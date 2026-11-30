@@ -634,7 +634,7 @@ export const DesktopWorkspace: React.FC<DesktopWorkspaceProps> = ({
             {/* Thin single-row login window bar */}
             <div className="flex h-6 items-center justify-center gap-3 border-b border-[#f2f2f2] bg-[#f2f2f2] px-3 text-[12px] font-bold text-[#000000]">
               <span className="h-[1px] flex-1 bg-[#000000]/25" />
-              <span className="whitespace-nowrap">abdullah-ox-69 — Login</span>
+              <span className="whitespace-nowrap">abdullah-ox-69: Login</span>
               <span className="h-[1px] flex-1 bg-[#000000]/25" />
             </div>
 

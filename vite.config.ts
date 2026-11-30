@@ -1,57 +1,36 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
-  return {
-    base: './',
-    plugins: [
-      react(),
-      tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
+const root = path.dirname(fileURLToPath(import.meta.url));
 
-          // Also copy root-level images/ or CV PDF if kept at repo root on GitHub
-          const rootImages = path.resolve(__dirname, 'images');
-          const distImages = path.resolve(distDir, 'images');
-          if (fs.existsSync(distDir) && fs.existsSync(rootImages)) {
-            fs.cpSync(rootImages, distImages, {recursive: true, force: true});
-          }
-          const rootCv = path.resolve(__dirname, 'Abdullah Bhatti - CV.pdf');
-          const distCv = path.resolve(distDir, 'Abdullah Bhatti - CV.pdf');
-          if (fs.existsSync(distDir) && fs.existsSync(rootCv)) {
-            fs.copyFileSync(rootCv, distCv);
-          }
-        },
-      },
-    ],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
+// The photo (images/) and the CV PDF live at the repo root. This copies them
+// into dist/ after the build so the links on the site resolve once deployed.
+export default defineConfig({
+  base: './',
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'copy-root-files',
+      apply: 'build',
+      closeBundle(error?: Error): void {
+        if (error) return;
+        const dist = path.resolve(root, 'dist');
+        if (!fs.existsSync(dist)) return;
+
+        const images = path.resolve(root, 'images');
+        if (fs.existsSync(images)) {
+          fs.cpSync(images, path.resolve(dist, 'images'), {recursive: true, force: true});
+        }
+        const cv = path.resolve(root, 'Abdullah Bhatti - CV.pdf');
+        if (fs.existsSync(cv)) {
+          fs.copyFileSync(cv, path.resolve(dist, 'Abdullah Bhatti - CV.pdf'));
+        }
       },
     },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
-  };
+  ],
 });

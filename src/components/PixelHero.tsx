@@ -599,7 +599,7 @@ export const PixelHero: React.FC<PixelHeroProps> = ({
             ? 'tap or drag across pixels to draw'
             : hasInteracted
               ? 'draw across pixels · click clean in top bar to undo'
-              : 'sprayed pixels — click clean to restore, or draw over the name'}
+              : 'sprayed pixels, click clean to restore, or draw over the name'}
         </span>
         <span className="hidden text-[#8a8a8a] sm:inline">{PORTFOLIO_PROFILE.tagline}</span>
       </div>
